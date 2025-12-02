@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "tp3": {
+    "mini_projet": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -102,5 +102,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "41a09529-af22-40c6-8f62-33db81169877"
   }
 }

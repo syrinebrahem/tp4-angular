@@ -1,0 +1,89 @@
+<nav class="navbar navbar-expand-sm bg-light navbar-light">
+  <ul class="navbar-nav">
+    <li class="nav-item">
+      <button (click)="onGetAllProducts()" class="btn btn-sm btn-outline-info ml-2">
+        All Products
+      </button>
+      <button (click)="onGetSelectedProducts()" class="btn btn-sm btn-outline-info ml-2">
+        Selected
+      </button>
+      <button (click)="onGetAvailableProducts()" class="btn btn-sm btn-outline-info ml-2">
+        Available
+      </button>
+      <button (click)="onNewProduct()" class="btn btn-sm btn-outline-info ml-2">
+        New
+      </button>
+    </li>
+  </ul>
+
+
+  <form #f="ngForm" (ngSubmit)="onSearch(f.value)" class="form-inline ml-auto">
+    <input name="keyword" type="text" ngModel class="form-control form-control-sm" placeholder="Search">
+    <button type="submit" class="btn btn-sm btn-outline-info ml-2">
+      <span class="fa fa-search"></span>
+    </button>
+  </form>
+</nav>
+
+
+<div class="container mt-3">
+  <ng-container *ngIf="products$ | async as result">
+    <ng-container [ngSwitch]="result.dataState">
+
+
+      <!-- Loading State -->
+      <div *ngSwitchCase="DataStateEnum.LOADING">
+        Loading...
+      </div>
+
+
+      <!-- Error State -->
+      <div *ngSwitchCase="DataStateEnum.ERROR" class="alert alert-danger">
+        {{ result.errorMessage }}
+      </div>
+
+
+      <!-- Loaded State -->
+      <div *ngSwitchCase="DataStateEnum.LOADED">
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Selected</th>
+              <th>Available</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of result.data">
+              <td>{{ p.id }}</td>
+              <td>{{ p.name }}</td>
+              <td>{{ p.price }}</td>
+              <td>{{ p.quantity }}</td>
+              <td>{{ p.selected }}</td>
+              <td>{{ p.available }}</td>
+              <td>
+                <button (click)="onSelect(p)" [ngClass]="p.selected ? 'btn btn-success btn-sm' : 'btn btn-danger btn-sm'">
+                  <span *ngIf="p.selected">Unselect</span>
+                  <span *ngIf="!p.selected">Select</span>
+                </button>
+                <button class="btn btn-danger btn-sm ml-2" (click)="onDelete(p)">
+                  <span class="fa fa-trash-o"></span>
+                </button>
+                <button class="btn btn-warning btn-sm ml-2" (click)="onEdit(p)">
+                  <span class="fa fa-edit"></span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+
+    </ng-container>
+  </ng-container>
+</div>
+
